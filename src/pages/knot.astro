@@ -1,70 +1,53 @@
 ---
 import Layout from '../Layout.astro';
-import {ArrowDown, ArrowDownToLine, ArrowUpRight, Layers3, Box, Sparkles, ImageDown} from '@lucide/astro';
+import {ArrowDownToLine, ArrowUpRight} from '@lucide/astro';
 import '../knot.css';
 
-const repo = 'https://github.com/nyTHuK-dev/Knot';
-const release = repo + '/releases/tag/v0.2.2';
-const download = repo + '/releases/download/v0.2.2/Knot-Setup-0.2.2.exe';
-const steps = [
-  { title: 'Этикетка', node: 'Compositor', icon: Layers3, data: 'PNG · текстура', detail: 'Собираем графику в редакторе Knot. На выходе — плоская этикетка, которую можно заменить и снова прогнать через схему.', state: 'label' },
-  { title: 'Подмена текстуры', node: 'Program · Set image', icon: Box, data: '.blend · новая текстура', detail: 'На вход идут сцена Blender и PNG. Knot запускает Blender в фоне, заменяет изображение в материале и передаёт обновлённую сцену дальше.', state: 'label' },
-  { title: 'Рендер упаковки', node: 'Program · Render', icon: Box, data: 'PNG · рендер', detail: 'Blender рендерит сцену с выбранной камерой. Полученное изображение можно сохранить или передать следующей ноде.', state: 'render' },
-  { title: 'Обработка через ИИ', node: 'Image Model · Edit', icon: Sparkles, data: 'Изображение · обработка', detail: 'Передаём рендер модели как исходное изображение. Текстом задаём окружение, свет и характер кадра.', state: 'final' },
-  { title: 'Готовый мокап', node: 'Export File', icon: ImageDown, data: 'Файл · скачивание', detail: 'Выходное изображение сохраняется в файл. Для следующего варианта можно заменить этикетку, сохранив сцену и последовательность действий.', state: 'final' },
+const repository = 'https://github.com/nyTHuK-dev/Knot';
+const release = repository + '/releases/tag/v0.2.2';
+const installer = repository + '/releases/download/v0.2.2/Knot-Setup-0.2.2.exe';
+const features = [
+  { id: 'editor', title: 'Графический редактор внутри ноды', image: 'design', alt: 'Режим Design в Knot с текстовым макетом, слоями и панелью свойств', text: 'Работай со слоями, фреймами, текстом и изображениями в Compositor. Именованные входы позволяют подставлять в макет текст и графику из других нод.' },
+  { id: 'animation', title: 'Анимация на таймлайне', image: 'animation', alt: 'Режим Animation в Knot с макетом и двумя ключевыми кадрами положения', text: 'Ставь ключевые кадры, настраивай движение и проверяй его в предпросмотре. Compositor выводит анимацию в HTML, GIF и MP4.' },
 ];
 ---
-<Layout title="Knot — визуальное программирование для дизайна и медиа" description="Knot связывает редактор дизайна, Blender, скрипты и ИИ. Посмотрите интерактивный пайплайн и скачайте Knot для Windows." feedback="https://github.com/nyTHuK-dev/Knot/issues">
-<div class="knot">
-  <div class="shell knot-top"><a href="/#projects">← Все проекты</a><a href={repo}>GitHub <ArrowUpRight size={16}/></a></div>
-  <section class="knot-hero shell">
-    <div>
-      <h1>Knot<span>.</span></h1>
-      <p class="knot-lead">Визуальное программирование для дизайна и медиа.</p>
-      <p>Связывай макеты, скрипты и приложения на одном холсте. Собери процесс один раз и меняй исходные данные для следующего варианта.</p>
-      <div class="knot-actions"><a class="knot-button" href={download}><ArrowDownToLine size={19}/> Скачать для Windows</a><a href="#pipeline">Посмотреть схему <ArrowDown size={17}/></a></div>
-      <a class="knot-meta" href={release}>Версия 0.2.2 · EXE · 230 МиБ</a>
-    </div>
-    <figure><img src="/knot-media/final.webp" alt="Банка с лаймовой этикеткой на камнях" width="1200" height="800" fetchpriority="high"/><figcaption>Иллюстрация результата</figcaption></figure>
-  </section>
-  <section class="shell knot-case" id="pipeline">
-    <h2>От этикетки до мокапа</h2>
-    <p>Выбери шаг. Справа появится промежуточный результат и описание того, что передаётся дальше.</p>
-    <div class="knot-demo">
-      <ol class="knot-graph">
-      {steps.map(({title,node,icon:Icon,data,state,detail}, index) => <li>
-        <button type="button" aria-pressed={index===0 ? 'true':'false'} data-title={title} data-detail={detail} data-state={state}>
-          <Icon size={20}/><span><strong>{title}</strong><small>{node}</small></span><i aria-hidden="true"></i>
-        </button>
-        {index < steps.length - 1 && <span class="knot-wire">{data}</span>}
-      </li>)}
-      </ol>
-      <div class="knot-preview">
-        <div class="knot-stage" aria-live="polite">
-          <div class="knot-label" data-visual="label" role="img" aria-label="Демонстрационная лаймовая этикетка NORTH / 01">
-            <strong>NORTH / 01</strong><span>ALPINE SODA</span><div aria-hidden="true"></div>
-          </div>
-          <img data-visual="render" src="/knot-media/render.webp" alt="Иллюстрация студийного рендера упаковки в Blender" width="1200" height="800" hidden/>
-          <img data-visual="final" src="/knot-media/final.webp" alt="Иллюстрация мокапа после обработки модели" width="1200" height="800" hidden/>
+<Layout title="Knot — визуальная среда программирования" description="Нодовый холст Knot, встроенный графический редактор, анимация, скрипты и интеграции." feedback={repository + '/issues'} links={[{id:'canvas',label:'Холст'},{id:'editor',label:'Редактор'},{id:'animation',label:'Анимация'},{id:'automation',label:'Автоматизация'}]}>
+  <section class="shell knot-intro" id="canvas">
+    <div class="knot-intro-copy">
+      <div>
+        <h1>Knot</h1>
+        <p class="knot-subtitle">Визуальная среда программирования с уклоном в дизайн</p>
+      </div>
+      <div>
+        <p>На одном холсте можно соединять ноды, редактировать графику, создавать анимацию, писать JavaScript и подключать внешние приложения.</p>
+        <div class="knot-actions">
+          <a class="btn" href={installer}><ArrowDownToLine size={18}/> Скачать для Windows</a>
+          <a href={repository}>GitHub <ArrowUpRight size={16}/></a>
         </div>
-        <div class="knot-reading" aria-live="polite"><h3>{steps[0].title}</h3><p>{steps[0].detail}</p></div>
+        <a class="knot-version" href={release}>Версия 0.2.2 · EXE · 230 МиБ</a>
       </div>
     </div>
-    <p class="knot-meta">Демонстрация на подготовленных визуалах. Blender и модели в браузере не запускаются.</p>
+    <a class="knot-screenshot" href="/knot-media/canvas.webp" aria-label="Открыть снимок холста в полном размере">
+      <img src="/knot-media/canvas.webp" width="1440" height="960" alt="Холст Knot с соединёнными нодами Image Model, Compositor и Compress" fetchpriority="high"/>
+    </a>
   </section>
-  <section class="shell knot-download"><div><h2>Попробуй Knot</h2><p>Установщик Windows версии 0.2.2 без цифровой подписи.</p></div><a class="knot-button" href={download}><ArrowDownToLine size={19}/> Скачать EXE</a></section>
-</div>
+  {features.map(({ id, title, image, alt, text }) => (
+    <section class="knot-feature" id={id}>
+      <div class="shell knot-feature-grid">
+        <div><h2>{title}</h2><p>{text}</p></div>
+        <a class="knot-screenshot" href={'/knot-media/' + image + '.webp'} aria-label={'Открыть снимок: ' + title}>
+          <img src={'/knot-media/' + image + '.webp'} width="1440" height="960" alt={alt} loading="lazy"/>
+        </a>
+      </div>
+    </section>
+  ))}
+  <section class="shell knot-automation" id="automation">
+    <h2>Код и автоматизация</h2>
+    <dl>
+      <div><dt>Логика графа</dt><dd>Циклы, условия, ветвления и сбор результатов. Для своей логики есть нода Code с JavaScript.</dd></div>
+      <div><dt>Приложения и сервисы</dt><dd>Вызовы HTTP API, подключение моделей и запуск Blender для работы с текстурами и рендером.</dd></div>
+      <div><dt>Запуск по расписанию</dt><dd>Развёрнутый граф может запускаться по таймеру или в заданное время.</dd></div>
+    </dl>
+    <div class="knot-actions"><a class="btn" href={installer}><ArrowDownToLine size={18}/> Скачать Knot</a><a class="knot-version" href={release}>Windows · Без цифровой подписи</a></div>
+  </section>
 </Layout>
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.knot-graph button');
-  const previews = document.querySelectorAll<HTMLElement>('[data-visual]');
-  const heading = document.querySelector('.knot-reading h3');
-  const description = document.querySelector('.knot-reading p');
-
-  buttons.forEach(button => button.addEventListener('click', () => {
-    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    previews.forEach(item => { item.hidden = item.dataset.visual !== button.dataset.state; });
-    if (heading) heading.textContent = button.dataset.title ?? '';
-    if (description) description.textContent = button.dataset.detail ?? '';
-  }));
-</script>
