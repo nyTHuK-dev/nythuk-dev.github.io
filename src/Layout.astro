@@ -2,14 +2,17 @@
 import '@fontsource-variable/manrope';
 import './style.css';
 import {ArrowUpRight,ArrowUp} from '@lucide/astro';
+import mark from '../public/putnik.svg?raw';
 const {title}=Astro.props;
+const figure=mark.slice(mark.indexOf('<g '),mark.indexOf('</g>')+4).replace('#87ff24','currentColor');
 ---
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>{title}</title><link rel="icon" href="/Putnik-64.png"/>
+<title>{title}</title><link rel="icon" type="image/svg+xml" href="/putnik.svg"/>
 <meta name="description" content="Путник — личные проекты для Android. Посмотри экраны MyLauncher и скачай тестовый APK."/>
 </head>
-<body id="top"><header><a class="brand" href="/"><img src="/Putnik-64.png" width="40" height="40" alt=""/>Путник</a>
+<body id="top"><header><a class="brand" href="/"><svg class="mark" viewBox="0 0 1254 1254" aria-hidden="true" set:html={figure} />Путник</a>
 <nav><a href="/#projects">Проекты</a><a href="https://github.com/nyTHuK-dev">GitHub <ArrowUpRight size={17}/></a></nav></header>
 <main><slot/></main><footer><strong>© 2026 Путник</strong><a href="https://github.com/nyTHuK-dev/MyLauncher/issues">Обратная связь <ArrowUpRight size={16}/></a><a href="#top" aria-label="Наверх"><ArrowUp/></a></footer></body></html>
+
