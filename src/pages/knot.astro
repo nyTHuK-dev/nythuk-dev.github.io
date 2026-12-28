@@ -1,5 +1,6 @@
 ---
 import Layout from '../Layout.astro';
+import BannerDemo from '../BannerDemo.astro';
 import {ArrowDownToLine, ArrowUpRight} from '@lucide/astro';
 import '../knot.css';
 
@@ -11,7 +12,7 @@ const features = [
   { id: 'animation', title: 'Анимация на таймлайне', image: 'animation', alt: 'Режим Animation в Knot с макетом и двумя ключевыми кадрами положения', text: 'Ставь ключевые кадры, настраивай движение и проверяй его в предпросмотре. Compositor выводит анимацию в HTML, GIF и MP4.' },
 ];
 ---
-<Layout title="Knot — визуальная среда программирования" description="Нодовый холст Knot, встроенный графический редактор, анимация, скрипты и интеграции." feedback={repository + '/issues'} links={[{id:'canvas',label:'Холст'},{id:'editor',label:'Редактор'},{id:'animation',label:'Анимация'},{id:'automation',label:'Автоматизация'}]}>
+<Layout title="Knot — визуальная среда программирования" description="Нодовый холст Knot, встроенный графический редактор, анимация, скрипты и интеграции." feedback={repository + '/issues'} links={[{id:'canvas',label:'Холст'},{id:'editor',label:'Редактор'},{id:'animation',label:'Анимация'},{id:'automation',label:'Автоматизация'},{id:'banners',label:'Пример'}]}>
   <section class="shell knot-intro" id="canvas">
     <div class="knot-intro-copy">
       <div>
@@ -22,7 +23,7 @@ const features = [
         <p>На одном холсте можно соединять ноды, редактировать графику, создавать анимацию, писать JavaScript и подключать внешние приложения.</p>
         <div class="knot-actions">
           <a class="btn" href={installer}><ArrowDownToLine size={18}/> Скачать для Windows</a>
-          <a href={repository}>GitHub <ArrowUpRight size={16}/></a>
+          <a href="#banners">Пример работы <ArrowUpRight size={16}/></a>
         </div>
         <a class="knot-version" href={release}>Версия 0.2.2 · EXE · 230 МиБ</a>
       </div>
@@ -50,4 +51,6 @@ const features = [
     </dl>
     <div class="knot-actions"><a class="btn" href={installer}><ArrowDownToLine size={18}/> Скачать Knot</a><a class="knot-version" href={release}>Windows · Без цифровой подписи</a></div>
   </section>
+<BannerDemo />
 </Layout>
+

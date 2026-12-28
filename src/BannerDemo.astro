@@ -1,0 +1,61 @@
+---
+import {ArrowDownToLine, ArrowUpRight} from '@lucide/astro';
+
+const examples = [
+  { id: 'alpine', label: 'Поход', brief: 'Баннер для похода на рассвете', title: 'Выше облаков', date: '6 июля', action: 'Смотреть маршрут' },
+  { id: 'studio', label: 'Воркшоп', brief: 'Баннер для вечернего воркшопа по саунд-дизайну', title: 'Звук в ночи', date: '19 июля', action: 'Записаться' },
+];
+---
+<section class="knot-demo-section" id="banners">
+  <div class="shell">
+    <div class="knot-demo-intro">
+      <h2>Как Knot собирает баннер</h2>
+      <p>Меняются бриф, изображение и текст. Шаблон и связи между нодами остаются общими для обоих вариантов.</p>
+    </div>
+    <a class="knot-screenshot" href="/knot-media/banner-graph.webp" aria-label="Открыть полный снимок графа баннера">
+      <img src="/knot-media/banner-graph.webp" width="1760" height="940" alt="Реальный граф Knot: бриф и изображение подключены к макету Compositor, его выход подключён к Compress." loading="lazy" />
+    </a>
+    <ol class="knot-flow" aria-label="Шаги сборки">
+      <li><strong>Бриф + изображение</strong><span>Текст и готовая графика</span></li>
+      <li><strong>Code</strong><span>Передаёт переменные в макет</span></li>
+      <li><strong>Compositor</strong><span>Собирает баннер по шаблону</span></li>
+      <li><strong>Compress</strong><span>Сохраняет WebP</span></li>
+    </ol>
+
+    <div class="knot-results">
+      <div class="knot-demo-intro">
+        <h3>Два результата одной схемы</h3>
+        <div class="knot-variants" role="group" aria-label="Вариант баннера">
+          {examples.map(({id,label}, index) => <button type="button" aria-pressed={index===0 ? 'true':'false'} data-example={id}>{label}</button>)}
+        </div>
+      </div>
+      {examples.map(({id,brief,title,date,action}, index) => (
+        <div class="knot-variant-panel" data-example-panel={id} hidden={index!==0}>
+          <div class="knot-variant-input">
+            <h4>Входные данные</h4>
+            <dl>
+              <dt>Бриф</dt><dd>{brief}</dd>
+              <dt>Заголовок</dt><dd>{title}</dd>
+              <dt>Дата</dt><dd>{date}</dd>
+              <dt>Кнопка</dt><dd>{action}</dd>
+            </dl>
+            <a href={'/knot-media/' + id + '.knot.json'} download><ArrowDownToLine size={17}/> Скачать схему для Knot</a>
+          </div>
+          <figure>
+            <img src={'/knot-media/' + id + '.webp'} width="1440" height="900" alt={'Баннер «' + title + '»'} loading="lazy" />
+            <figcaption><a href={'/knot-media/' + id + '.webp'}>Открыть баннер в полном размере <ArrowUpRight size={16}/></a></figcaption>
+          </figure>
+        </div>
+      ))}
+      <p class="knot-demo-note">Оба WebP собраны в Knot. Изображения для брифов подготовлены заранее. На сайте переключаются сохранённые результаты. Скачанную схему можно открыть в Knot через Upload project from a file.</p>
+    </div>
+  </div>
+</section>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-example]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-example-panel]');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    panels.forEach(panel => { panel.hidden = panel.dataset.examplePanel !== button.dataset.example; });
+  }));
+</script>

@@ -20,3 +20,32 @@
   .knot-intro-copy,.knot-feature-grid,.knot-automation dl {grid-template-columns:1fr}
   .knot-screenshot img {border-radius:8px}
 }
+.knot-demo-section {background:#e8e9df;padding-block:clamp(44px,7vw,100px)}
+.knot-demo-intro {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 30px;margin-bottom:26px}
+.knot-demo-intro p {max-width:38ch}
+.knot-flow {list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.knot-flow li {position:relative;padding:14px 0;border-top:2px solid #676f54}
+.knot-flow li:not(:last-child)::after {content:"→";position:absolute;right:-16px;top:15px}
+.knot-flow span {display:block;margin-top:3px;font-size:14px;color:#565c50}
+.knot-results {margin-top:clamp(40px,7vw,90px)}
+.knot-variants {display:flex;gap:8px;flex-wrap:wrap}
+.knot-variants button {border:1px solid #746f65;background:transparent}
+.knot-variants button[aria-pressed=true] {background:#25271d;border-color:#25271d;color:white}
+.knot-variant-panel {display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.knot-variant-panel[hidden] {display:none}
+.knot-variant-input {border:1px solid #c5c8bb;background:#f8f6ef;border-radius:14px;padding:20px}
+.knot-variant-input h4 {margin:0;font-size:20px}
+.knot-variant-input dl {margin:12px 0 20px}
+.knot-variant-input dt {font-size:13px;font-weight:750;color:#565c50;margin-top:9px}
+.knot-variant-input dd {margin:2px 0 0}
+.knot-variant-input a,.knot-variant-panel figcaption a {font-size:14px;width:fit-content}
+.knot-variant-panel figure {margin:0}
+.knot-variant-panel img {display:block;width:100%;height:auto;border-radius:14px}
+.knot-variant-panel figcaption {margin:12px 0}
+.knot-demo-note {font-size:14px;max-width:72ch;margin-top:16px;color:#565c50}
+@media(max-width:720px) {
+  .knot-flow {grid-template-columns:1fr 1fr}
+  .knot-flow li:nth-child(2)::after {content:none}
+  .knot-variant-panel {grid-template-columns:1fr}
+  .knot-variant-panel figure {grid-row:1}
+}
