@@ -2,9 +2,15 @@
 import Layout from '../Layout.astro';
 import Phone from '../Phone.astro';
 import {ArrowLeft,ArrowUpRight,Download,Search,Disc3,Grid2x2,Hand,Sun,Moon,Archive} from '@lucide/astro';
+const directions=[
+ ['up','↑','Вверх','Все приложения','light-drawer','Частые запуски сверху, остальные приложения — по алфавиту.'],
+ ['left','←','Влево','Плеер','rightFinal','Включай музыку и переключай треки, не открывая отдельное приложение.'],
+ ['right','→','Вправо','Быстрый доступ','quick-page','Собери нужные ярлыки в двух группах. Например, рабочие сверху, личные снизу.'],
+ ['down','↓','Вниз','Поиск','search-screen','Ищи по имени контакта или названию приложения. Недавние запуски уже под рукой.']
+];
 const scenes=[
- {id:'search',label:'Поиск',title:'Найди приложение или контакт',text:'Начни вводить название или имя. Если ты недавно открывал приложение, выбери его прямо под строкой поиска.',image:'light-search',alt:'Поиск и ряд недавних приложений',icon:Search},
- {id:'music',label:'Музыка',title:'Плеер в одном свайпе',text:'Смахни влево с главного экрана. Найди трек по названию или исполнителю, переключи песню или поставь её на паузу.',image:'rightFinal',alt:'Панель поиска музыки и управление плеером',icon:Disc3},
+ {id:'music',label:'Музыка',title:'Плеер прямо на рабочем столе',text:'Смахни влево и нажми ▶, чтобы продолжить слушать. Ставь музыку на паузу и переключай треки, не открывая отдельное приложение.',image:'rightFinal',alt:'Панель поиска музыки и управление плеером',icon:Disc3},
+ {id:'search',label:'Поиск',title:'Найди приложение или контакт',text:'Начни вводить название или имя. Если ты недавно открывал приложение, выбери его прямо под строкой поиска.',image:'search-screen',alt:'Поиск и ряд недавних приложений',icon:Search},
  {id:'grid',label:'Раскладка',title:'Больше места для виджетов',text:'Выбери число рядов и колонок. Оставь любимые приложения в нижней панели и убери подписи под значками.',image:'settings',alt:'Настройка сетки и нижней панели',icon:Grid2x2},
  {id:'look',label:'Меню',title:'Частые запуски всегда сверху',text:'В первом ряду — приложения, которые ты открываешь чаще всего. Сравни, как выглядит меню на двух фонах.',image:'light-drawer',alt:'Меню на светлом фоне',icon:Sun},
  {id:'controls',label:'Жесты и иконки',title:'Назначь свои жесты',text:'Например, свайп вверх открывает меню, вниз — поиск. Для двойного нажатия можно выбрать отдельное действие.',image:'iconSettings',alt:'Назначение действий на жесты',icon:Hand}
@@ -15,11 +21,24 @@ const scenes=[
 <section class="product">
 <div class="copy"><small>Версия 1.9 &nbsp; / &nbsp; Android 8.0+</small>
 <h1>MyLauncher</h1>
-<p>Собери свой домашний экран. Выбери сетку и иконки, назначь жесты и управляй музыкой одним свайпом.</p>
+<p>Один рабочий стол. Четыре свайпа. Запомни направление, и больше не придётся листать экраны в поисках нужной папки.</p>
 <div class="actions"><a class="btn" href="/MyLauncher-1.9-debug.apk" download><Download size={19}/> Скачать APK</a>
 <a href="https://github.com/nyTHuK-dev/MyLauncher">Код на GitHub <ArrowUpRight size={17}/></a></div>
-<div class="note">Тестовая сборка · 20,7 МБ · Отладочная подпись</div></div>
+<div class="note">Тестовая сборка · 20,7 МБ · Отладочная подпись</div><a class="next" href="#swipes">Попробовать свайпы ↓</a></div>
 <div class="pair"><Phone name="homeFinal" alt="Домашний экран MyLauncher" eager/><Phone name="rightFinal" alt="Плеер" eager/></div>
+</section>
+<section class="tour" id="swipes">
+<div class="tour-copy"><small>Попробуй MyLauncher</small>
+<h2>Один экран.<br/>Четыре свайпа.</h2>
+<p>Проведи пальцем по телефону или выбери направление. Каждый жест показан от главного экрана.</p>
+<div class="directions">
+{directions.map(([id,arrow,dir,label,img,desc])=>
+<button data-way={id} data-img={img} data-desc={desc} data-label={label} aria-pressed="false">
+<b aria-hidden="true">{arrow}</b><span>{dir}<strong>{label}</strong></span></button>)}
+</div><div class="explain" aria-live="polite"><strong>Главный экран</strong><p>Здесь остаются твои виджеты и любимые приложения. Свайпы вверх и вниз можно переназначить.</p></div>
+</div>
+<div class="try"><Phone name="homeFinal" alt="Главный экран" eager/>
+<button class="home-button">На главный экран</button></div>
 </section>
 <nav class="anchors" aria-label="Возможности">{scenes.map(scene=><a href={'#'+scene.id}>{scene.label}</a>)}<a href="#install">Установка</a></nav>
 <div id="screens">
@@ -49,6 +68,30 @@ const scenes=[
 </section>
 </Layout>
 <script>
+const phone=document.querySelector<HTMLImageElement>('.try img')!;
+const title=document.querySelector('.explain strong')!;
+const description=document.querySelector('.explain p')!;
+const startText=description.textContent;
+const ways=document.querySelectorAll<HTMLButtonElement>('[data-way]');
+function showWay(way:string){
+ const item=Array.from(ways).find(el=>el.dataset.way===way);
+ ways.forEach(el=>el.setAttribute('aria-pressed',String(item===el)));
+ phone.src='/'+(item?.dataset.img||'homeFinal')+'.webp';
+ phone.alt=title.textContent=item?.dataset.label||'Главный экран';
+ description.textContent=item?.dataset.desc||startText;
+}
+ways.forEach(el=>el.addEventListener('click',()=>showWay(el.dataset.way!)));
+document.querySelector('.home-button')!.addEventListener('click',()=>showWay('home'));
+phone.draggable=false;
+let x=0,y=0;
+phone.onpointerdown=e=>{phone.setPointerCapture(e.pointerId);x=e.clientX;y=e.clientY};
+phone.onpointerup=e=>{
+ if(!phone.hasPointerCapture(e.pointerId))return;
+ const dx=e.clientX-x,dy=e.clientY-y;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+ showWay(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+};
+
 const buttons=document.querySelectorAll('button[data-theme]');
 buttons.forEach(b=>b.addEventListener('click',()=>{
 buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===b)));
@@ -66,5 +109,7 @@ styleButtons.forEach(b=>b.addEventListener('click',()=>{
 }));
 const scenesText=document.querySelector('.controls p')!.textContent;
 </script>
+
+
 
 

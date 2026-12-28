@@ -108,3 +108,20 @@ body:has(.welcome) header{position:absolute;inset:0 0 auto;z-index:3;color:white
 .next{margin-top:22px}.story small{font-size:12px}.choice,.story .toggle{margin-top:16px}
 }
 
+.tour{display:grid;grid-template-columns:55% 45%;align-items:center;margin-top:64px;background:#1a2221;color:#fff;border-radius:30px;padding:5%}
+.tour h2{margin:18px 0}.tour small,.explain strong{color:var(--green)}.tour p{font-size:17px}
+.directions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+.directions button{border:1px solid #ffffff40;color:white;border-radius:16px;text-align:left;background:#ffffff08;padding:14px;gap:12px}
+.directions button[aria-pressed=true]{color:#12211b;background:var(--green)}
+.directions b{font-size:25px}.directions span{font-size:12px}.directions strong{display:block;font-size:16px}
+.try{width:min(78%,265px);justify-self:center}.try img{aspect-ratio:9/20;touch-action:none;cursor:grab;user-select:none;-webkit-touch-callout:none}
+.home-button{color:white;border:1px solid #fff6;margin:18px auto 0}
+.explain{min-height:112px}.explain p{margin-top:5px;font-size:16px}
+@media(max-width:850px){
+.tour{grid-template-columns:1fr;margin-top:30px;padding:26px 5%}
+.tour-copy{display:contents}.tour h2{font-size:34px}.tour p{font-size:15px}
+.try{grid-row:4;width: min(45vw,22svh);margin-top:22px}
+.home-button{white-space:nowrap;font-size:12px;padding:8px;margin-top:10px}
+.directions{margin:18px 0;gap:6px}.directions button{padding:9px;gap:6px}
+.directions strong{font-size:13px}.directions b{font-size:18px}
+}
