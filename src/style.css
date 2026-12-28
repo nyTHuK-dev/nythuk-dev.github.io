@@ -106,3 +106,6 @@ aside{padding:24px;align-items:flex-start;gap:14px}aside p,details p{font-size:1
 .intro-app h1{font-size:min(11vw,60px);margin:14px 0}
 .walkthrough .inside{gap:54px}.explain{min-height:84px}
 }
+.knot-card{margin-top:24px;background:#dce7b9}
+.knot-card>img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:800px){.knot-card>img{height:auto;aspect-ratio:3/2;margin-top:24px}}

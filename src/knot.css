@@ -1,0 +1,56 @@
+.knot {
+  --knot-ink:#f3f5ea;
+  --knot-bg:#141712;
+  --knot-surface:#20251d;
+  --knot-accent:#d1f65b;
+  --knot-muted:#b7c0af;
+  background:var(--knot-bg);
+  color:var(--knot-ink);
+  padding-bottom:clamp(48px,8vw,112px);
+}
+.knot :focus-visible {outline:2px solid var(--knot-accent);outline-offset:4px}
+.knot-top{display:flex;justify-content:space-between;padding-block:20px;border-bottom:1px solid #ffffff24;font-size:14px}
+.knot-hero{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);align-items:center;gap:clamp(24px,5vw,76px);padding-block:clamp(36px,7vw,100px)}
+.knot h1{font-size:clamp(78px,11vw,156px);margin:0 0 16px}
+.knot h1 span{color:var(--knot-accent)}
+.knot h2{font-size:clamp(36px,5vw,64px);margin:0}
+.knot h3{margin:0 0 10px;font-size:clamp(26px,3vw,40px)}
+.knot p{font-size:17px;color:var(--knot-muted);max-width:49ch;margin:16px 0}
+.knot .knot-lead{font-size:clamp(22px,2.4vw,36px);line-height:1.16;font-weight:800;color:inherit}
+.knot figure{margin:0}
+.knot figure img,.knot-stage img{width:100%;height:auto;display:block;border-radius:20px}
+.knot figcaption,.knot .knot-meta{color:var(--knot-muted);font-size:13px;font-weight:600;margin-top:12px}
+.knot-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:27px;font-size:14px}
+.knot a.knot-button{display:inline-flex;background:var(--knot-accent);color:#171d0c;padding:14px 19px;border-radius:12px;font-weight:800;width:fit-content}
+.knot a.knot-button:hover{background:#e2ff99}
+.knot-case{border-top:1px solid #ffffff24;padding-top:clamp(38px,6vw,80px)}
+.knot-demo{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-items:start;gap:clamp(20px,4vw,56px);padding:clamp(14px,3vw,36px);margin:24px 0 16px;border:1px solid #ffffff24;border-radius:24px;background:radial-gradient(#87927c48 1px,transparent 1px) 0 0/18px 18px}
+.knot-graph{list-style:none;padding:0;margin:0}
+.knot-graph button{display:grid;grid-template-columns:22px 1fr 8px;align-items:center;gap:12px;width:100%;border:1px solid #91a18555;border-radius:12px;padding:12px;text-align:left;background:var(--knot-surface);color:var(--knot-ink);min-height:64px}
+.knot-graph button[aria-pressed=true]{background:var(--knot-accent);border-color:var(--knot-accent);color:#171d0c}
+.knot-graph button:hover{border-color:var(--knot-accent)}
+.knot-graph i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.knot-graph small{display:block;margin-top:4px;letter-spacing:0;text-transform:none;font-size:12px;font-weight:600}
+.knot-wire{display:block;margin-left:20px;padding:7px 10px;border-left:2px solid #aeb9958a;color:var(--knot-muted);font:12px ui-monospace,monospace}
+.knot-preview{min-width:0;background:var(--knot-surface);padding:clamp(12px,2vw,22px);border-radius:16px}
+.knot-stage{aspect-ratio:3/2;display:grid;place-items:center;overflow:hidden;background:#10150d;border-radius:12px}
+.knot-stage img{border-radius:0}
+.knot-stage [hidden]{display:none}
+.knot-label{aspect-ratio:2/1;width:82%;background:var(--knot-accent);color:#171d0c;padding:8% 7%;position:relative;overflow:hidden}
+.knot-label strong{font-size:clamp(20px,4vw,65px);font-weight:900;letter-spacing:-.07em;line-height:1;display:block;position:relative;z-index:1}
+.knot-label span{position:relative;z-index:1;font-size:clamp(8px,1vw,15px);font-weight:800;letter-spacing:.24em}
+.knot-label div{position:absolute;inset:auto -12% -82% 25%;height:130%;border-radius:48%;background:repeating-radial-gradient(ellipse at center,#353c15 0 1px,transparent 2px 8px);transform:rotate(-30deg)}
+.knot-reading{padding:20px 4px 5px}
+.knot-reading p{margin:0;min-height:5.2em}
+.knot-download{border-top:1px solid #ffffff24;margin-top:60px;padding-top:32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+@media(max-width:760px){
+  .knot-hero,.knot-demo{grid-template-columns:1fr}
+  .knot-hero figure{grid-row:2}
+  .knot-demo{gap:16px}
+  .knot-graph{display:flex;overflow:auto;gap:8px;padding:5px}
+  .knot-graph li{display:flex;align-items:center;flex:none}
+  .knot-graph button{min-width:158px}
+  .knot-wire{width:12px;padding:0;overflow:hidden;font-size:0;margin:0 0 0 3px;border:0;border-bottom:2px solid #aeb9958a}
+  .knot-reading p{min-height:0}
+  .knot-download{align-items:flex-start;flex-direction:column}
+}
