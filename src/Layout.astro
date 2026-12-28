@@ -1,0 +1,13 @@
+---
+import './style.css';
+const {title}=Astro.props;
+---
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title}</title><link rel="icon" href="/Putnik-64.png"/>
+<meta name="description" content="Путник — личные проекты для Android. MyLauncher, домашний экран с поиском, виджетами и музыкой."/>
+</head>
+<body><header><a class="brand" href="/"><img src="/Putnik-64.png" width="40" height="40" alt=""/>nyTHuK</a>
+<nav><a href="/#projects">Проекты</a><a href="https://github.com/nyTHuK-dev">GitHub ↗</a></nav></header>
+<main><slot/></main><footer>© 2026 Путник <a href="https://github.com/nyTHuK-dev/MyLauncher/issues">Обратная связь ↗</a></footer></body></html>

@@ -1,0 +1,34 @@
+---
+import Layout from '../Layout.astro';
+const screens=[
+['homeFinal','Главный экран','Расставь приложения и виджеты так, как удобно тебе.'],
+['rightFinal','Музыка','Переключай треки и управляй воспроизведением с домашнего экрана.'],
+['iconSettings','Настройки','Выбирай набор иконок и назначай действия на свайпы и двойное нажатие.']
+];
+---
+<Layout title="MyLauncher — лаунчер для Android | Путник">
+<a class="back" href="/#projects">← Все проекты</a>
+<section class="detail">
+<div><small>Android 8.0+ · Версия 1.9</small><h1>MyLauncher<span>.</span></h1>
+<p>Настрой домашний экран под себя. Ищи приложения, меняй иконки и управляй музыкой, не открывая плеер.</p>
+<div class="actions"><a class="cta" href="/MyLauncher-1.9-debug.apk" download>Скачать APK ↓</a>
+<a href="https://github.com/nyTHuK-dev/MyLauncher">Исходники ↗</a></div>
+<p class="note">Тестовая сборка · 20,7 МБ · Подписана отладочным ключом</p>
+<div class="tabs">{screens.map(([src,label,desc],i)=><button aria-pressed={i===0?'true':'false'} data-src={'/'+src+'.png'} data-desc={desc}>{label}</button>)}</div>
+<p id="caption" aria-live="polite">{screens[0][2]}</p></div>
+<div class="device"><img id="screen" src="/homeFinal.png" alt="Главный экран"/></div>
+</section>
+<h2>Перед установкой</h2>
+<details open><summary>Как попробовать лаунчер?</summary><p>Открой APK на телефоне. Если Android запросит разрешение на установку из этого источника, выдай его только на время установки. Чтобы использовать MyLauncher постоянно, выбери его как приложение главного экрана в настройках Android.</p></details>
+<details><summary>Как вернуть прежний экран?</summary><p>Открой настройки Android, найди раздел приложений по умолчанию и выбери прежний лаунчер для главного экрана.</p></details>
+<details><summary>Зачем нужны разрешения?</summary><p>Доступ к контактам нужен для поиска людей, к календарю — для отображения событий. Доступ к уведомлениям даёт возможность управлять внешним плеером. Он также позволяет читать уведомления, поэтому включай его только при необходимости.</p></details>
+</Layout>
+<script>
+const buttons=document.querySelectorAll('button[data-src]');
+const screen=document.querySelector<HTMLImageElement>('#screen')!;
+buttons.forEach(b=>b.addEventListener('click',()=>{
+buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===b)));
+screen.src=b.getAttribute('data-src')!;screen.alt=b.textContent!;
+document.querySelector('#caption')!.textContent=b.getAttribute('data-desc');
+}));
+</script>
