@@ -1,7 +1,14 @@
 ---
 import Layout from '../Layout.astro';
 import Phone from '../Phone.astro';
-import {ArrowLeft,ArrowUpRight,Download,Search,Disc3,Grid2x2,Hand,Sun,Moon,Archive,Layers} from '@lucide/astro';
+import {ArrowLeft,ArrowUpRight,Download,Search,Disc3,Grid2x2,Hand,Sun,Moon,Archive} from '@lucide/astro';
+const scenes=[
+ {id:'search',label:'Поиск',title:'Найди приложение или контакт',text:'Начни вводить название или имя. Если ты недавно открывал приложение, выбери его прямо под строкой поиска.',image:'light-search',alt:'Поиск и ряд недавних приложений',icon:Search},
+ {id:'music',label:'Музыка',title:'Плеер в одном свайпе',text:'Смахни влево с главного экрана. Найди трек по названию или исполнителю, переключи песню или поставь её на паузу.',image:'rightFinal',alt:'Панель поиска музыки и управление плеером',icon:Disc3},
+ {id:'grid',label:'Раскладка',title:'Больше места для виджетов',text:'Выбери число рядов и колонок. Оставь любимые приложения в нижней панели и убери подписи под значками.',image:'settings',alt:'Настройка сетки и нижней панели',icon:Grid2x2},
+ {id:'look',label:'Меню',title:'Частые запуски всегда сверху',text:'В первом ряду — приложения, которые ты открываешь чаще всего. Сравни, как выглядит меню на двух фонах.',image:'light-drawer',alt:'Меню на светлом фоне',icon:Sun},
+ {id:'controls',label:'Жесты и иконки',title:'Назначь свои жесты',text:'Например, свайп вверх открывает меню, вниз — поиск. Для двойного нажатия можно выбрать отдельное действие.',image:'iconSettings',alt:'Назначение действий на жесты',icon:Hand}
+];
 ---
 <Layout title="MyLauncher — домашний экран для Android | Путник">
 <a class="back" href="/#projects"><ArrowLeft size={17}/> Все проекты</a>
@@ -14,29 +21,26 @@ import {ArrowLeft,ArrowUpRight,Download,Search,Disc3,Grid2x2,Hand,Sun,Moon,Archi
 <div class="note">Тестовая сборка · 20,7 МБ · Отладочная подпись</div></div>
 <div class="pair"><Phone name="homeFinal" alt="Домашний экран MyLauncher" eager/><Phone name="rightFinal" alt="Плеер" eager/></div>
 </section>
-<nav class="anchors"><a href="#screens">Экраны</a><a href="#look">Оформление</a><a href="#controls">Управление</a><a href="#install">Установка</a></nav>
-<section id="screens">
-<div class="line"><h2>Что под рукой</h2></div>
-<div class="tiles">
-<article class="tile search"><Search size={30}/><h3>Поиск</h3><p>Введи имя контакта или название приложения. Недавние запуски видны сразу.</p><Phone name="light-search" alt="Строка поиска и недавно открытые приложения"/></article>
-<article class="tile music"><Disc3 size={30}/><h3>Музыка</h3><p>Смахни влево от главного экрана. Здесь можно найти трек, поставить его на паузу или перейти к следующему.</p><Phone name="rightFinal" alt="Панель с поиском по исполнителю и кнопками плеера"/></article>
-<article class="tile grid"><Grid2x2 size={30}/><h3>Своя сетка</h3><p>Настрой число рядов и колонок, выбери количество иконок в доке и скрой подписи.</p><Phone name="settings" alt="Настройки рядов, колонок и дока"/></article>
-</div></section>
-<section id="look" class="compare">
-<div><small>Оформление</small><h2>Приложения <br/>на виду</h2><p>Часто используемые приложения собраны в первом ряду. Остальные идут ниже, по алфавиту.</p>
-<p>Сравни меню на двух фонах.</p>
-<div class="toggle" role="group" aria-label="Фон меню на снимке">
+<nav class="anchors" aria-label="Возможности">{scenes.map(scene=><a href={'#'+scene.id}>{scene.label}</a>)}<a href="#install">Установка</a></nav>
+<div id="screens">
+{scenes.map(({id,title,label,text,image,alt,icon:Icon},i)=>(
+<section id={id} class={'scene '+id} aria-label={label}>
+<div class="inside">
+<div class="story">
+<small><Icon size={20}/> 0{i+1} / 05 &nbsp; {label}</small>
+<h2>{title}</h2><p>{text}</p>
+{id==='look' && <div class="toggle" role="group" aria-label="Фон меню на снимке">
 <button aria-pressed="true" data-theme="light"><Sun size={18}/>Светлый</button>
-<button aria-pressed="false" data-theme="dark"><Moon size={18}/>Тёмный</button></div>
-</div><div class="demo"><Phone name="light-drawer" alt="Меню приложений на светлом фоне"/><Phone name="dark-drawer" alt="Меню приложений на тёмном фоне"/></div>
-</section>
-<section id="controls">
-<div class="line"><h2>Настрой под себя</h2></div>
-<div class="duo">
-<article><Layers/><h3>Наборы иконок</h3><p>Оставь системные значки, убери белую подложку или выбери установленный набор.</p><div class="crop"><Phone name="style-picker" alt="Выбор источника иконок"/></div></article>
-<article><Hand/><h3>Быстрые жесты</h3><p>Назначь действия на свайпы вверх и вниз и двойное нажатие. Например, открывай поиск свайпом вниз.</p><div class="crop"><Phone name="iconSettings" alt="Настройки жестов на рабочем столе"/></div></article>
+<button aria-pressed="false" data-theme="dark"><Moon size={18}/>Тёмный</button></div>}
+{id==='controls' && <div class="choice"><button data-style="iconSettings" aria-pressed="true">Жесты</button><button data-style="style-picker" aria-pressed="false">Иконки</button></div>}
+<a class="next" href={'#'+(scenes[i+1]?.id||'install')}>{scenes[i+1]?.label||'Установка'} ↓</a>
+</div>
+<div class="showcase">
+<Phone name={image} alt={alt}/>
+{id==='look' && <Phone name="dark-drawer" alt="Меню на тёмном фоне"/>}
+</div></div></section>
+))}
 </div><aside><Archive size={28}/><div><h3>Сохрани раскладку</h3><p>Экспортируй рабочий стол, папки, иконки и жесты в один JSON-файл. После восстановления виджеты нужно добавить заново.</p></div></aside>
-</section>
 <section id="install"><h2>Установка</h2>
 <details open><summary>Как запустить MyLauncher?</summary><p>Скачай APK на телефон и открой файл. Если Android запросит разрешение на установку из этого источника, выдай его на время установки. Выбери MyLauncher в настройках приложений по умолчанию для главного экрана.</p></details>
 <details><summary>Как вернуть прежний экран?</summary><p>В настройках Android открой приложения по умолчанию и выбери прежний лаунчер для главного экрана.</p></details>
@@ -48,7 +52,19 @@ import {ArrowLeft,ArrowUpRight,Download,Search,Disc3,Grid2x2,Hand,Sun,Moon,Archi
 const buttons=document.querySelectorAll('button[data-theme]');
 buttons.forEach(b=>b.addEventListener('click',()=>{
 buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===b)));
-document.querySelector('.compare')!.classList.toggle('dark',b.getAttribute('data-theme')==='dark');
+document.querySelector('.look')!.classList.toggle('dark',b.getAttribute('data-theme')==='dark');
 }));
+const styleButtons=document.querySelectorAll('button[data-style]');
+styleButtons.forEach(b=>b.addEventListener('click',()=>{
+ const icons=b.getAttribute('data-style')==='style-picker';
+ styleButtons.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+ const img=document.querySelector<HTMLImageElement>('.controls img')!;
+ img.src=icons?'/style-picker.webp':'/iconSettings.webp';
+ img.alt=icons?'Выбор набора иконок':'Настройки жестов';
+ document.querySelector('.controls h2')!.textContent=icons?'Выбери стиль иконок':'Назначь свои жесты';
+ document.querySelector('.controls p')!.textContent=icons?'Оставь системные значки, убери белую подложку или выбери набор иконок, установленный на телефоне.':scenesText;
+}));
+const scenesText=document.querySelector('.controls p')!.textContent;
 </script>
+
 
