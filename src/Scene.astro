@@ -1,0 +1,12 @@
+---
+interface Props { id?: string; variant: string; label?: string; }
+const { id, variant, label } = Astro.props;
+---
+<section id={id} class:list={['scene',variant]} aria-label={label}>
+  <div class="shell inside">
+    <div class="story"><slot /></div>
+    <div class:list={['showcase', {try: variant === 'walkthrough'}]}>
+      <slot name="screen" />
+    </div>
+  </div>
+</section>

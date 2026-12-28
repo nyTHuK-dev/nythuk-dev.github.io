@@ -1,34 +1,32 @@
 ---
 import Layout from '../Layout.astro';
 import Phone from '../Phone.astro';
-import {ArrowLeft,ArrowUpRight,Download,Search,Disc3,Grid2x2,Hand,Sun,Moon,Archive} from '@lucide/astro';
+import {ArrowUpRight,Download,Search,Disc3,Grid2x2,Hand,Sun,Moon,Archive} from '@lucide/astro';
+import Scene from '../Scene.astro';
 const directions=[
  ['up','↑','Вверх','Все приложения','light-drawer','Частые запуски сверху, остальные приложения — по алфавиту.'],
- ['left','←','Влево','Плеер','player-demo','Включай музыку и переключай треки, не открывая отдельное приложение.'],
+ ['left','←','Влево','Плеер','pixel-playing','Включай музыку и переключай треки, не открывая отдельное приложение.'],
  ['right','→','Вправо','Быстрый доступ','quick-page','Собери нужные ярлыки в двух группах. Например, рабочие сверху, личные снизу.'],
  ['down','↓','Вниз','Поиск','search-screen','Ищи по имени контакта или названию приложения. Недавние запуски уже под рукой.']
 ];
 const scenes=[
- {id:'music',label:'Музыка',title:'Плеер прямо на рабочем столе',text:'Смахни влево с главного экрана. Ставь музыку на паузу и переключай треки, не открывая отдельное приложение.',image:'player-demo',alt:'Демонстрация плеера с вымышленными треками',icon:Disc3},
+ {id:'music',label:'Музыка',title:'Плеер прямо на рабочем столе',text:'Смахни влево с главного экрана. Ставь музыку на паузу и переключай треки, не открывая отдельное приложение.',image:'pixel-playing',alt:'Плеер MyLauncher во время воспроизведения на Pixel 8a',icon:Disc3},
  {id:'search',label:'Поиск',title:'Найди приложение или контакт',text:'Начни вводить название или имя. Если ты недавно открывал приложение, выбери его прямо под строкой поиска.',image:'search-screen',alt:'Поиск и ряд недавних приложений',icon:Search},
  {id:'grid',label:'Раскладка',title:'Больше места для виджетов',text:'Выбери число рядов и колонок. Оставь любимые приложения в нижней панели и убери подписи под значками.',image:'settings',alt:'Настройка сетки и нижней панели',icon:Grid2x2},
  {id:'look',label:'Меню',title:'Частые запуски всегда сверху',text:'В первом ряду — приложения, которые ты открываешь чаще всего. Сравни, как выглядит меню на двух фонах.',image:'light-drawer',alt:'Меню на светлом фоне',icon:Sun},
  {id:'controls',label:'Жесты и иконки',title:'Назначь свои жесты',text:'Например, свайп вверх открывает меню, вниз — поиск. Для двойного нажатия можно выбрать отдельное действие.',image:'iconSettings',alt:'Назначение действий на жесты',icon:Hand}
 ];
 ---
-<Layout title="MyLauncher — домашний экран для Android | Путник">
-<a class="back" href="/#projects"><ArrowLeft size={17}/> Все проекты</a>
-<section class="scene intro-app"><div class="inside">
-<div class="story"><small>Версия 1.9 &nbsp; / &nbsp; Android 8.0+</small>
+<Layout links={[...scenes, {id:'install',label:'Установка'}]} title="MyLauncher — домашний экран для Android | Путник">
+<Scene variant="intro-app"><small>Версия 1.9 &nbsp; / &nbsp; Android 8.0+</small>
 <h1>MyLauncher</h1>
 <p>Один рабочий стол. Четыре свайпа. Запомни направление, и больше не придётся листать экраны в поисках нужной папки.</p>
 <div class="actions"><a class="btn" href="/MyLauncher-1.9-debug.apk" download><Download size={19}/> Скачать APK</a>
 <a href="https://github.com/nyTHuK-dev/MyLauncher">Код на GitHub <ArrowUpRight size={17}/></a></div>
-<div class="note">Тестовая сборка · 20,7 МБ · Отладочная подпись</div><a class="next" href="#swipes">Попробовать свайпы ↓</a></div>
-<div class="showcase"><Phone name="homeFinal" alt="Домашний экран MyLauncher" eager/></div></div>
-</section>
-<section class="scene walkthrough" id="swipes"><div class="inside">
-<div class="story"><small>Попробуй MyLauncher</small>
+<div class="note">Тестовая сборка · 20,7 МБ · Отладочная подпись</div><a class="next" href="#swipes">Попробовать свайпы ↓</a>
+<Phone slot="screen" name="pixel-home" alt="Домашний экран MyLauncher" eager/>
+</Scene>
+<Scene variant="walkthrough" id="swipes"><small>Попробуй MyLauncher</small>
 <h2>Четыре направления</h2>
 <p>Смахни по телефону или выбери направление. Начало каждого жеста — главный экран.</p>
 <div class="directions">
@@ -36,31 +34,26 @@ const scenes=[
 <button data-way={id} data-img={img} data-desc={desc} data-label={label} aria-pressed={id==="right"?"true":"false"}>
 <b aria-hidden="true">{arrow}</b><span>{dir}<strong>{label}</strong></span></button>)}
 </div><div class="explain" aria-live="polite"><strong>Быстрый доступ</strong><p>Собери нужные ярлыки в двух группах. Например, рабочие сверху, личные снизу.</p></div>
-</div>
-<div class="showcase try"><Phone name="quick-page" alt="Быстрый доступ" eager/>
-<button class="home-button">На главный экран</button></div></div>
-</section>
-<nav class="anchors" aria-label="Возможности">{scenes.map(scene=><a href={'#'+scene.id}>{scene.label}</a>)}<a href="#install">Установка</a></nav>
+<Fragment slot="screen"><Phone name="quick-page" alt="Быстрый доступ" eager/>
+<button class="home-button">На главный экран</button></Fragment>
+</Scene>
 <div id="screens">
 {scenes.map(({id,title,label,text,image,alt,icon:Icon},i)=>(
-<section id={id} class={'scene '+id} aria-label={label}>
-<div class="inside">
-<div class="story">
-<small><Icon size={20}/> 0{i+1} / 05 &nbsp; {label}</small>
-<h2>{title}</h2><p>{text}</p>{id==="music" && <div class="note">На экране — демо с вымышленными треками.</div>}
+<Scene id={id} variant={id} label={label}>
+<small><Icon size={20}/> 0{i+1} / 0{scenes.length} &nbsp; {label}</small>
+<h2>{title}</h2><p>{text}</p>
 {id==='look' && <div class="toggle" role="group" aria-label="Фон меню на снимке">
 <button aria-pressed="true" data-theme="light"><Sun size={18}/>Светлый</button>
 <button aria-pressed="false" data-theme="dark"><Moon size={18}/>Тёмный</button></div>}
 {id==='controls' && <div class="choice"><button data-style="iconSettings" aria-pressed="true">Жесты</button><button data-style="style-picker" aria-pressed="false">Иконки</button></div>}
 <a class="next" href={'#'+(scenes[i+1]?.id||'install')}>{scenes[i+1]?.label||'Установка'} ↓</a>
-</div>
-<div class="showcase">
+<Fragment slot="screen">
 <Phone name={image} alt={alt}/>
 {id==='look' && <Phone name="dark-drawer" alt="Меню на тёмном фоне"/>}
-</div></div></section>
+</Fragment></Scene>
 ))}
-</div><aside><Archive size={28}/><div><h3>Сохрани раскладку</h3><p>Экспортируй рабочий стол, папки, иконки и жесты в один JSON-файл. После восстановления виджеты нужно добавить заново.</p></div></aside>
-<section id="install"><h2>Установка</h2>
+</div><aside class="shell"><Archive size={28}/><div><h3>Сохрани раскладку</h3><p>Экспортируй рабочий стол, папки, иконки и жесты в один JSON-файл. После восстановления виджеты нужно добавить заново.</p></div></aside>
+<section id="install" class="shell"><h2>Установка</h2>
 <details open><summary>Как запустить MyLauncher?</summary><p>Скачай APK на телефон и открой файл. Если Android запросит разрешение на установку из этого источника, выдай его на время установки. Выбери MyLauncher в настройках приложений по умолчанию для главного экрана.</p></details>
 <details><summary>Как вернуть прежний экран?</summary><p>В настройках Android открой приложения по умолчанию и выбери прежний лаунчер для главного экрана.</p></details>
 <details><summary>Для чего нужны разрешения?</summary><p>Контакты нужны для поиска людей, календарь — для показа событий. Управление внешним плеером требует доступа к уведомлениям. Он позволяет читать уведомления, поэтому включай его только при необходимости.</p></details>
@@ -76,7 +69,7 @@ const ways=document.querySelectorAll<HTMLButtonElement>('[data-way]');
 function showWay(way:string){
  const item=Array.from(ways).find(el=>el.dataset.way===way);
  ways.forEach(el=>el.setAttribute('aria-pressed',String(item===el)));
- phone.src='/'+(item?.dataset.img||'homeFinal')+'.webp';
+ phone.src='/'+(item?.dataset.img||'pixel-home')+'.webp';
  phone.alt=title.textContent=item?.dataset.label||'Главный экран';
  description.textContent=item?.dataset.desc||startText;
 }
@@ -109,8 +102,3 @@ styleButtons.forEach(b=>b.addEventListener('click',()=>{
 }));
 const scenesText=document.querySelector('.controls p')!.textContent;
 </script>
-
-
-
-
-

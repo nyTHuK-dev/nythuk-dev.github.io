@@ -1,0 +1,63 @@
+:root {
+  --ink:#201b19;
+  --paper:#f8f6ef;
+  --line:#d6d3c9;
+  --green:#b7fb58;
+  --logo-dark:#360308;
+  --logo-bright:#87ff24;
+  --content-max:1250px;
+  --gutter:5%;
+  --header-height:88px;
+  --subnav-height:68px;
+  --space:12px;
+  --typeface:"Manrope Variable",Arial,sans-serif;
+  scrollbar-gutter:stable;
+  scroll-padding-top:22px;
+}
+.shell {
+  width:min(calc(100% - 2 * var(--gutter)),var(--content-max));
+  margin-inline:auto;
+}
+.site-header {
+  position:relative;
+  z-index:3;
+  height:var(--header-height);
+  border-bottom:1px solid var(--line);
+}
+.site-header.overlay {
+  margin-bottom:calc(-1 * var(--header-height));
+  color:white;
+  border-color:#fff3;
+}
+.project-nav {
+  position:relative;
+  z-index:2;
+  min-height:var(--subnav-height);
+  justify-content:space-between;
+  white-space:nowrap;
+}
+.project-nav a {font-size:14px;min-height:44px}
+#sections {display:flex;gap:clamp(16px,2.2vw,34px)}
+button.section-toggle {display:none;padding:10px 0}
+@media(max-width:900px){
+  button.section-toggle {display:flex}
+  #sections {
+    position:absolute;
+    inset:100% 0 auto auto;
+    flex-direction:column;
+    gap:0;
+    background:var(--paper);
+    padding:8px 22px;
+    border-radius:0 0 16px 16px;
+    box-shadow:0 14px 28px #201b1926;
+    max-height:60svh;
+    overflow:auto;
+  }
+  .section-toggle[aria-expanded=false] + #sections {display:none}
+}
+@media(max-width:800px){
+  :root {--header-height:70px;--subnav-height:56px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  :root {--header-height:56px}
+}

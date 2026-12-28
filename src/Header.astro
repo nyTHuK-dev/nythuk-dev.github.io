@@ -1,0 +1,47 @@
+---
+import {ArrowLeft, ArrowUpRight, ChevronDown} from '@lucide/astro';
+import mark from '../public/putnik.svg?raw';
+interface Props {
+  links?: {id: string; label: string}[];
+  overlay?: boolean;
+}
+const { links = [], overlay = false } = Astro.props;
+const figure = mark.slice(mark.indexOf('<g '), mark.indexOf('</g>') + 4).replace('#87ff24', 'currentColor');
+---
+<header class:list={['shell', 'site-header', {overlay}]}>
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 1254 1254" aria-hidden="true" set:html={figure} />
+    Путник
+  </a>
+  <nav aria-label="Основная навигация">
+    <a href="/#projects">Проекты</a>
+    <a href="https://github.com/nyTHuK-dev">GitHub <ArrowUpRight size={17}/></a>
+  </nav>
+</header>
+{links.length > 0 && (
+  <nav class="shell project-nav" aria-label="Разделы проекта">
+    <a href="/#projects"><ArrowLeft size={17}/> Все проекты</a>
+    <button class="section-toggle" aria-controls="sections" aria-expanded="false">
+      Разделы <ChevronDown size={16}/>
+    </button>
+    <div id="sections">
+      {links.map(({id, label}) => <a href={'#' + id}>{label}</a>)}
+    </div>
+  </nav>
+)}
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.section-toggle');
+  if (toggle) {
+    const close = () => toggle.setAttribute('aria-expanded', 'false');
+    toggle.onclick = () => toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', event => {
+      if (!toggle.contains(event.target as Node)) close();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        close();
+        toggle.focus();
+      }
+    });
+  }
+</script>
