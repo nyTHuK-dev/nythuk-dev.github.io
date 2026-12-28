@@ -1,1 +1,1 @@
-{"name":"putnik-portfolio","private":true,"type":"module","scripts":{"build":"astro build","dev":"astro dev"},"dependencies":{"astro":"7.5.3"}}
+{"name":"putnik-portfolio","private":true,"type":"module","scripts":{"build":"astro build","dev":"astro dev"},"dependencies":{"@fontsource-variable/manrope":"^6.0.0","@lucide/astro":"^1.96.0","astro":"7.5.3"}}

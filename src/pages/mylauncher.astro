@@ -1,34 +1,54 @@
 ---
 import Layout from '../Layout.astro';
-const screens=[
-['homeFinal','Главный экран','Расставь приложения и виджеты так, как удобно тебе.'],
-['rightFinal','Музыка','Переключай треки и управляй воспроизведением с домашнего экрана.'],
-['iconSettings','Настройки','Выбирай набор иконок и назначай действия на свайпы и двойное нажатие.']
-];
+import Phone from '../Phone.astro';
+import {ArrowLeft,ArrowUpRight,Download,Search,Disc3,Grid2x2,Hand,Sun,Moon,Archive,Layers} from '@lucide/astro';
 ---
-<Layout title="MyLauncher — лаунчер для Android | Путник">
-<a class="back" href="/#projects">← Все проекты</a>
-<section class="detail">
-<div><small>Android 8.0+ · Версия 1.9</small><h1>MyLauncher<span>.</span></h1>
-<p>Настрой домашний экран под себя. Ищи приложения, меняй иконки и управляй музыкой, не открывая плеер.</p>
-<div class="actions"><a class="cta" href="/MyLauncher-1.9-debug.apk" download>Скачать APK ↓</a>
-<a href="https://github.com/nyTHuK-dev/MyLauncher">Исходники ↗</a></div>
-<p class="note">Тестовая сборка · 20,7 МБ · Подписана отладочным ключом</p>
-<div class="tabs">{screens.map(([src,label,desc],i)=><button aria-pressed={i===0?'true':'false'} data-src={'/'+src+'.png'} data-desc={desc}>{label}</button>)}</div>
-<p id="caption" aria-live="polite">{screens[0][2]}</p></div>
-<div class="device"><img id="screen" src="/homeFinal.png" alt="Главный экран"/></div>
+<Layout title="MyLauncher — домашний экран для Android | Путник">
+<a class="back" href="/#projects"><ArrowLeft size={17}/> Все проекты</a>
+<section class="product">
+<div class="copy"><small>Версия 1.9 &nbsp; / &nbsp; Android 8.0+</small>
+<h1>MyLauncher</h1>
+<p>Собери свой домашний экран. Выбери сетку и иконки, назначь жесты и управляй музыкой одним свайпом.</p>
+<div class="actions"><a class="btn" href="/MyLauncher-1.9-debug.apk" download><Download size={19}/> Скачать APK</a>
+<a href="https://github.com/nyTHuK-dev/MyLauncher">Код на GitHub <ArrowUpRight size={17}/></a></div>
+<div class="note">Тестовая сборка · 20,7 МБ · Отладочная подпись</div></div>
+<div class="pair"><Phone name="homeFinal" alt="Домашний экран MyLauncher" eager/><Phone name="rightFinal" alt="Плеер" eager/></div>
 </section>
-<h2>Перед установкой</h2>
-<details open><summary>Как попробовать лаунчер?</summary><p>Открой APK на телефоне. Если Android запросит разрешение на установку из этого источника, выдай его только на время установки. Чтобы использовать MyLauncher постоянно, выбери его как приложение главного экрана в настройках Android.</p></details>
-<details><summary>Как вернуть прежний экран?</summary><p>Открой настройки Android, найди раздел приложений по умолчанию и выбери прежний лаунчер для главного экрана.</p></details>
-<details><summary>Зачем нужны разрешения?</summary><p>Доступ к контактам нужен для поиска людей, к календарю — для отображения событий. Доступ к уведомлениям даёт возможность управлять внешним плеером. Он также позволяет читать уведомления, поэтому включай его только при необходимости.</p></details>
+<nav class="anchors"><a href="#screens">Экраны</a><a href="#look">Оформление</a><a href="#controls">Управление</a><a href="#install">Установка</a></nav>
+<section id="screens">
+<div class="line"><h2>Что под рукой</h2></div>
+<div class="tiles">
+<article class="tile search"><Search size={30}/><h3>Поиск</h3><p>Введи имя контакта или название приложения. Недавние запуски видны сразу.</p><Phone name="light-search" alt="Строка поиска и недавно открытые приложения"/></article>
+<article class="tile music"><Disc3 size={30}/><h3>Музыка</h3><p>Смахни влево от главного экрана. Здесь можно найти трек, поставить его на паузу или перейти к следующему.</p><Phone name="rightFinal" alt="Панель с поиском по исполнителю и кнопками плеера"/></article>
+<article class="tile grid"><Grid2x2 size={30}/><h3>Своя сетка</h3><p>Настрой число рядов и колонок, выбери количество иконок в доке и скрой подписи.</p><Phone name="settings" alt="Настройки рядов, колонок и дока"/></article>
+</div></section>
+<section id="look" class="compare">
+<div><small>Оформление</small><h2>Приложения <br/>на виду</h2><p>Часто используемые приложения собраны в первом ряду. Остальные идут ниже, по алфавиту.</p>
+<p>Сравни меню на двух фонах.</p>
+<div class="toggle" role="group" aria-label="Фон меню на снимке">
+<button aria-pressed="true" data-theme="light"><Sun size={18}/>Светлый</button>
+<button aria-pressed="false" data-theme="dark"><Moon size={18}/>Тёмный</button></div>
+</div><div class="demo"><Phone name="light-drawer" alt="Меню приложений на светлом фоне"/><Phone name="dark-drawer" alt="Меню приложений на тёмном фоне"/></div>
+</section>
+<section id="controls">
+<div class="line"><h2>Настрой под себя</h2></div>
+<div class="duo">
+<article><Layers/><h3>Наборы иконок</h3><p>Оставь системные значки, убери белую подложку или выбери установленный набор.</p><div class="crop"><Phone name="style-picker" alt="Выбор источника иконок"/></div></article>
+<article><Hand/><h3>Быстрые жесты</h3><p>Назначь действия на свайпы вверх и вниз и двойное нажатие. Например, открывай поиск свайпом вниз.</p><div class="crop"><Phone name="iconSettings" alt="Настройки жестов на рабочем столе"/></div></article>
+</div><aside><Archive size={28}/><div><h3>Сохрани раскладку</h3><p>Экспортируй рабочий стол, папки, иконки и жесты в один JSON-файл. После восстановления виджеты нужно добавить заново.</p></div></aside>
+</section>
+<section id="install"><h2>Установка</h2>
+<details open><summary>Как запустить MyLauncher?</summary><p>Скачай APK на телефон и открой файл. Если Android запросит разрешение на установку из этого источника, выдай его на время установки. Выбери MyLauncher в настройках приложений по умолчанию для главного экрана.</p></details>
+<details><summary>Как вернуть прежний экран?</summary><p>В настройках Android открой приложения по умолчанию и выбери прежний лаунчер для главного экрана.</p></details>
+<details><summary>Для чего нужны разрешения?</summary><p>Контакты нужны для поиска людей, календарь — для показа событий. Управление внешним плеером требует доступа к уведомлениям. Он позволяет читать уведомления, поэтому включай его только при необходимости.</p></details>
+<a class="btn" href="/MyLauncher-1.9-debug.apk" download><Download size={19}/>Скачать тестовый APK · 20,7 МБ</a>
+</section>
 </Layout>
 <script>
-const buttons=document.querySelectorAll('button[data-src]');
-const screen=document.querySelector<HTMLImageElement>('#screen')!;
+const buttons=document.querySelectorAll('button[data-theme]');
 buttons.forEach(b=>b.addEventListener('click',()=>{
 buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===b)));
-screen.src=b.getAttribute('data-src')!;screen.alt=b.textContent!;
-document.querySelector('#caption')!.textContent=b.getAttribute('data-desc');
+document.querySelector('.compare')!.classList.toggle('dark',b.getAttribute('data-theme')==='dark');
 }));
 </script>
+
