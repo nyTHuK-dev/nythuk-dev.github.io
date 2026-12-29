@@ -1,0 +1,107 @@
+---
+import Layout from '../Layout.astro';
+import { ArrowDown, ArrowRight, ArrowUpRight, Keyboard, Monitor, ShieldCheck } from '@lucide/astro';
+
+const repository = 'https://github.com/nyTHuK-dev/Switcher';
+const media = '/switcher-media/';
+---
+<Layout title="Switcher — исправление раскладки в Windows" description="Исправляй выделенный текст и меняй язык ввода одним сочетанием клавиш. Нативная утилита для Windows 11." feedback={repository + '/issues'} links={[{id:'overview',label:'Обзор'},{id:'how',label:'Как работает'},{id:'source',label:'Исходники'}]}>
+  <section class="shell switcher-hero" id="overview">
+    <div class="switcher-copy">
+      <div class="product"><img src={media + 'switcher.ico'} width="42" height="42" alt=""/> <small>Windows 11 · 0.1.0</small></div>
+      <h1>Switcher</h1>
+      <p class="lead">Исправь текст<br/>одним сочетанием.</p>
+      <p>Выдели фрагмент, набранный в другой раскладке. Switcher исправит буквы в этом же поле и переключит язык ввода.</p>
+      <div class="actions">
+        <a class="btn" href={repository}>Исходники на GitHub <ArrowUpRight size={19}/></a>
+        <a href="#how">Как работает <ArrowDown size={17}/></a>
+      </div>
+    </div>
+    <figure class="preview">
+      <div class="preview-controls">
+        <span>Настройки Switcher</span>
+        <div class="theme-switch" role="group" aria-label="Тема снимка">
+          <button type="button" aria-pressed="true" data-theme="dark">Тёмная</button>
+          <button type="button" aria-pressed="false" data-theme="light">Светлая</button>
+        </div>
+      </div>
+      <img id="switcher-preview" src={media + 'settings-dark.png'} width="957" height="1093" alt="Настройки Switcher в тёмной теме" fetchpriority="high"/>
+    </figure>
+  </section>
+  <section class="example-band" id="how">
+    <div class="shell example-section">
+      <div>
+        <h2>Выдели и исправь</h2>
+        <p>По умолчанию используется <kbd>Alt</kbd> + <kbd>Q</kbd>. Другое сочетание можно назначить в настройках. Языки ввода берутся из Windows.</p>
+      </div>
+      <div class="example" aria-label="Пример исправления текста">
+        <div><small>В английской раскладке</small><code>Ghbdtn</code></div>
+        <ArrowRight size={23} aria-hidden="true"/>
+        <div><small>После исправления</small><code>Привет</code></div>
+      </div>
+    </div>
+  </section>
+  <section class="shell source-section" id="source">
+    <h2>Для повседневной работы</h2>
+    <div class="features">
+      <article><Keyboard size={25}/><h3>Глобальная клавиша</h3><p>Исправляй выделение прямо в редакторе или браузере.</p></article>
+      <article><Monitor size={25}/><h3>Работа из трея</h3><p>Окно можно закрыть. Автозапуск включается в настройках.</p></article>
+      <article><ShieldCheck size={25}/><h3>Локально</h3><p>Без телеметрии. Оформление следует системной теме Windows.</p></article>
+    </div>
+    <p class="build-note">Фоновый компонент на Rust и Win32, настройки на WinUI 3. Инструкция по сборке есть в репозитории.</p>
+    <a class="btn" href={repository + '#разработка'}>Сборка из исходников <ArrowUpRight size={18}/></a>
+  </section>
+</Layout>
+
+<script>
+  const image = document.querySelector<HTMLImageElement>('#switcher-preview');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-switch button');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      if (!image) return;
+      const light = button.dataset.theme === 'light';
+      image.src = '/switcher-media/settings-' + (light ? 'light' : 'dark') + '.png';
+      image.alt = 'Настройки Switcher в ' + (light ? 'светлой' : 'тёмной') + ' теме';
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    });
+  }
+</script>
+
+<style>
+  .switcher-hero{display:grid;grid-template-columns:1fr minmax(0,.84fr);gap:clamp(36px,6vw,90px);align-items:center;padding-block:clamp(30px,5vw,76px) clamp(50px,7vw,100px)}
+  .product{display:flex;align-items:center;gap:12px}
+  .product img{border-radius:11px}
+  .switcher-copy h1{margin:12px 0 16px}
+  .lead{max-width:none;font-size:clamp(27px,3.8vw,52px);font-weight:800;line-height:1.04;letter-spacing:-.05em;margin-bottom:20px}
+  .switcher-copy .actions{gap:20px}
+  .preview{margin:0;padding:16px clamp(14px,3vw,34px) clamp(14px,3vw,34px);border-radius:28px;background:#dce7f1;border:1px solid #ccd9e5}
+  .preview-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-size:13px;font-weight:800}
+  .theme-switch{display:flex;padding:3px;gap:2px;background:#f3f7fa;border-radius:20px}
+  .theme-switch button{font-size:12px;padding:7px 10px}
+  .preview img{display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 12px 24px #172a3d26}
+  .example-band{background:#e8ebdf;padding-block:clamp(48px,7vw,94px)}
+  .example-section{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:center}
+  .example-section p{margin-top:20px}
+  kbd{font-family:inherit;font-weight:800}
+  .example{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(12px,2vw,24px);padding:clamp(20px,4vw,46px);border-radius:24px;background:#f8faf2}
+  .example small{font-size:11px;letter-spacing:.04em}
+  .example code{display:block;font:800 clamp(19px,2.4vw,34px)/1.2 var(--typeface);margin-top:8px}
+  .source-section{padding-block:clamp(54px,8vw,112px) 25px}
+  .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:30px}
+  .features article{padding-top:20px;border-top:1px solid var(--line)}
+  .features h3{margin:9px 0;font-size:24px}
+  .features p,.build-note{font-size:17px}
+  .build-note{margin:34px 0 17px;max-width:62ch}
+  @media(max-width:800px){
+    .switcher-hero,.example-section{grid-template-columns:1fr}
+    .switcher-hero{padding-block:23px 48px;gap:30px}
+    .preview{max-width:510px}
+    .features{grid-template-columns:1fr;gap:20px}
+  }
+  @media(max-width:390px){
+    .preview-controls>span{display:none}
+    .theme-switch{margin-left:auto}
+    .example{padding:16px;gap:10px}
+  }
+  @media(prefers-reduced-motion:reduce){.switcher-copy .btn{transition:none}}
+</style>

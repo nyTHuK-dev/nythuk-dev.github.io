@@ -7,7 +7,7 @@ import {ArrowDown,ArrowUpRight} from '@lucide/astro';
 <section class="welcome">
 <div><small>nyTHuK-dev &nbsp; / &nbsp; Портфолио</small>
 <h1>Привет, <br/>я Путник<span>.</span></h1>
-<p>Делаю приложения. В портфолио — домашний экран для Android и среда визуального программирования для Windows.</p>
+<p>Делаю приложения для Android и Windows. В портфолио — домашний экран, визуальная среда программирования и утилита для ввода текста.</p>
 <a class="btn" href="#projects">Мои проекты <ArrowDown size={20}/></a></div>
 <img class="cover" src="/night.webp" width="1672" height="941" alt="Неоновый Путник на перевале в ночных горах"/>
 </section>
@@ -22,7 +22,25 @@ import {ArrowDown,ArrowUpRight} from '@lucide/astro';
 <a class="project knot-card" href="/knot/">
 <div class="copy"><small>Windows · 0.2.2</small><h2>Knot</h2><p>Визуальное программирование для дизайна и медиа.</p><b class="btn">Открыть проект <ArrowUpRight size={20}/></b></div>
 <img loading="lazy" src="/knot-media/canvas.webp" width="1440" height="960" alt="Нодовый холст Knot"/>
+</a>
+<a class="project switcher-card" href="/switcher/">
+  <div class="copy">
+    <small>Windows 11 · 0.1.0</small>
+    <h2>Switcher</h2>
+    <p>Исправляет выделенный текст и меняет язык ввода одним сочетанием клавиш.</p>
+    <b class="btn">Открыть проект <ArrowUpRight size={20}/></b>
+  </div>
+  <div class="switcher-card-image">
+    <img loading="lazy" src="/switcher-media/settings-dark.png" width="957" height="1093" alt="Окно настроек Switcher"/>
+  </div>
 </a></section>
 </Layout>
 
 
+
+<style>
+.switcher-card{margin-top:24px;background:#dce7f1}
+.switcher-card-image{margin:8% 12% 8% 5%}
+.switcher-card-image img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 12px 30px #172a3d25}
+@media(max-width:800px){.switcher-card-image{width:min(78%,400px);margin:26px auto 28px}}
+</style>
